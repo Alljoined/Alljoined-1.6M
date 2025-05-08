@@ -3,10 +3,11 @@
 #SBATCH --output=slurm_logs/preproc_sub$1_%j.out
 #SBATCH --error=slurm_logs/preproc_sub$1_%j.err
 #SBATCH --time=08:00:00
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=80GB
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=40GB
 #SBATCH --ntasks=1
 #SBATCH --priority=100000
+#SBATCH --nodelist=HPC2
 
 
 # Load environment
@@ -20,7 +21,7 @@ if [ -z "$CONDA_PREFIX" ] || [ "$CONDA_DEFAULT_ENV" = "base" ]; then
         echo "No miniconda3 found."
         exit 1
     fi
-    mamba activate eeg-data-preprocessing
+    mamba activate myenv
 fi
 
 # Run Python script
