@@ -67,7 +67,6 @@ class Configs:
     verbose: bool = False
 
 
-DEFAULT_CONFIGS = Configs()
 SESSIONS = list(range(1, 5))
 
 ###############################################################################
@@ -196,7 +195,7 @@ def epoching(
     sub: int,
     blocks,
     project_dir: str,
-    configs: Configs = DEFAULT_CONFIGS,
+    configs: Configs = Configs(),
     verbose: bool = False,
 ):
     """Epoch and filter EEG data for a given subject.
@@ -207,7 +206,7 @@ def epoching(
         project_dir (str): Base directory containing
             ``raw_eeg/Alljoined-1.6M``.
         configs (Configs, optional): Pre-processing configuration.
-            Defaults to ``DEFAULT_CONFIGS``.
+            Defaults to ``Configs()``.
         verbose (bool, optional): Forwarded to low-level MNE functions.
             Defaults to ``False``.
 
@@ -239,8 +238,7 @@ def epoching(
         # Filter and make annotation descriptions unique
         for b_idx, raw in enumerate(raws, start=1):
             a = raw.annotations
-            if configs.l_freq is not None or configs.h_freq is not None:
-                raw.filter(configs.l_freq, configs.h_freq, verbose=verbose)
+            raw.filter(configs.l_freq, configs.h_freq, verbose=verbose)
             if configs.notch_freqs is not None:
                 raw.notch_filter(configs.notch_freqs, verbose=verbose)
             raw.set_annotations(
