@@ -127,7 +127,7 @@ def read_eeg_data(data_dir: str, contains: str = "", verbose: bool = False):
     if "Afz" in raw.info["ch_names"]:
         raw.rename_channels({"Afz": "AFz"})
 
-    raw.pick(_get_electrode_channels(raw))
+    raw.pick(_get_electrode_channels (raw))
     raw.set_montage(mne.channels.make_standard_montage("standard_1020"))
     return raw
 

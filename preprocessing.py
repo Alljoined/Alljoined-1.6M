@@ -205,7 +205,6 @@ train_keep = compute_dropped_trials(
     epoched_train, train_df, verbose=ARGS.verbose
 )
 
-
 stim_order["dropped"] = True
 stim_order.loc[test_keep, "dropped"] = False
 stim_order.loc[train_keep, "dropped"] = False
