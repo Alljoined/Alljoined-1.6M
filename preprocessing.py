@@ -96,7 +96,9 @@ def _make_suffix_from_configs(args):
     if args.mvnn_dim != "epochs":  # Default mvnn_dim value
         suffix.append(f"mvnn_{args.mvnn_dim}")
     
-    if args.reject is not None:  # Default reject is None
+    if isinstance(args.reject, dict) and 'eeg' in args.reject:
+        suffix.append(f"RJ_{int(args.reject['eeg'] * 1e6)}")
+    else:
         suffix.append(f"RJ_{args.reject}")
 
     # If suffix list is not empty, join and return it; otherwise return an empty string
@@ -214,7 +216,7 @@ SUB = ARGS.sub
 CONFIGS = _make_configs_from_args(ARGS)
 
 OUTPUT_DIR = (
-    PROJECT_DIR / "preprocessed_data" / "Alljoined-1.6M" / f"sub-{SUB:02d}"
+    PROJECT_DIR / "preprocessed_data" / "Alljoined-1.7M" / f"sub-{SUB:02d}"
 )
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -257,7 +259,7 @@ train_keep = compute_dropped_trials(
 stim_order["dropped"] = True
 stim_order.loc[test_keep, "dropped"] = False
 stim_order.loc[train_keep, "dropped"] = False
-stim_order.to_parquet(OUTPUT_DIR / "experiment_metadata.parquet")
+stim_order.to_parquet(OUTPUT_DIR / f"experiment_metadata{suffix}.parquet")
 
 # --------------------------------------------------------------------------
 # MVNN whitening -----------------------------------------------------------
